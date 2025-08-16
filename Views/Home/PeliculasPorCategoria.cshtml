@@ -1,0 +1,11 @@
+@model net.Models.Categoria
+
+<h2>Películas en @Model.Nombre</h2>
+<ul>
+@foreach (var peli in Model.Peliculas)
+{
+    <li>@peli.Titulo (@peli.Año)</li>
+}
+</ul>
+
+<p><a asp-action="Index">Volver a categorías</a></p>

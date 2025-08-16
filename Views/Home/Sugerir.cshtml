@@ -1,0 +1,27 @@
+@model net.Models.PeliculaSugerida
+
+<h2>Sugerir Nueva Película</h2>
+
+<form asp-action="Sugerir" method="post">
+    <div>
+        <label>Título:</label>
+        <input asp-for="Titulo" required />
+    </div>
+
+    <div>
+        <label>Categoría:</label>
+        <input asp-for="Categoria" required />
+    </div>
+
+    <div>
+        <label>Año:</label>
+        <input asp-for="Año" type="number" min="1900" max="2100" required />
+    </div>
+
+    <button type="submit">Enviar</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <p style="color:red">Todos los campos son obligatorios.</p>
+}

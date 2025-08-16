@@ -1,0 +1,13 @@
+﻿@model List<net.Models.Categoria>
+
+<h2>Categorías de Películas</h2>
+<ul>
+@foreach (var cat in Model)
+{
+    <li>
+        <a asp-action="PeliculasPorCategoria" asp-route-id="@cat.Id">@cat.Nombre</a>
+    </li>
+}
+</ul>
+
+<p><a asp-action="Sugerir">Sugerir nueva película</a></p>
